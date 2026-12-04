@@ -1,0 +1,229 @@
+
+// Variables
+$primary: #2563eb;
+$primary-light: #eff6ff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$text-muted: #94a3b8;
+$border: #e2e8f0;
+$sidebar-bg: #ffffff;
+
+// Sidebar
+.sidebar {
+  width: 260px;
+  height: calc(100vh - 72px);
+  background: $sidebar-bg;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 20px 14px;
+  border-right: 1px solid $border;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+}
+
+// Section Header
+.sidebar-header {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: $text-muted;
+}
+
+// Navigation
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+// Navigation Items
+.nav-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 44px;
+  padding: 0 13px;
+
+  color: $text-secondary;
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  i {
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1;
+  }
+
+  &:hover {
+    background: #f8fafc;
+    color: $primary;
+  }
+
+  // Active Navigation
+  &.active {
+    background: $primary-light;
+    color: $primary;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      bottom: 9px;
+
+      width: 3px;
+      background: $primary;
+      border-radius: 0 4px 4px 0;
+    }
+  }
+}
+
+// Dropdown Arrow
+.arrow {
+  font-size: 11px !important;
+  color: $text-muted;
+}
+
+// Notification Badge
+.menu-badge {
+  flex: none !important;
+
+  min-width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fee2e2;
+  color: #fd1616;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  border-radius: 6px;
+}
+
+// Management Section
+.management-header {
+  margin-top: 22px;
+}
+
+// Footer
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+// Support Card
+.support-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 11px;
+  background: #f8fafc;
+
+  border: 1px solid $border;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+  }
+
+  .support-icon {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #dbeafe;
+    color: $primary;
+
+    border-radius: 8px;
+
+    i {
+      font-size: 17px;
+    }
+  }
+
+  .support-content {
+    flex: 1;
+
+    h4 {
+      margin: 0;
+      color: $text-primary;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: $text-muted;
+      font-size: 10px;
+    }
+  }
+
+  > i {
+    color: $text-muted;
+    font-size: 13px;
+  }
+}
+
+// Version
+.sidebar-version {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 16px 5px 0;
+  margin-top: 15px;
+
+  border-top: 1px solid $border;
+
+  font-size: 10px;
+  color: $text-muted;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .sidebar {
+    width: 260px;
+    max-width: 85vw;
+  }
+}
