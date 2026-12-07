@@ -4,11 +4,16 @@ import { Navbar } from './layout/navbar/navbar';
 import { Sidebar } from './layout/sidebar/sidebar';
 
 @Component({
-  imports: [RouterOutlet, Navbar,Sidebar],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [RouterOutlet, Navbar, Sidebar],
   templateUrl: './app.html',
+  styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('frontend');
+  isSidebarCollapsed = signal(false);
+  toggleSidebar(): void {
+    this.isSidebarCollapsed.update(value => !value);
+  }
+
 }

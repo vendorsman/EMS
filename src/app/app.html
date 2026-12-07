@@ -1,3 +1,18 @@
-<app-navbar></app-navbar>
-<app-sidebar></app-sidebar>
-<router-outlet></router-outlet>
+<div class="app-shell">
+
+  <app-navbar
+    (toggleSidebar)="toggleSidebar()">
+  </app-navbar>
+
+  <div class="app-container">
+
+    <app-sidebar
+      [collapsed]="isSidebarCollapsed()">
+    </app-sidebar>
+
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

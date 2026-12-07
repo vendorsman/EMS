@@ -1,4 +1,4 @@
-
+@use './sidebar-animation';
 // Variables
 $primary: #2563eb;
 $primary-light: #eff6ff;
@@ -219,6 +219,64 @@ $sidebar-bg: #ffffff;
   font-size: 10px;
   color: $text-muted;
 }
+
+//toggle
+
+/* Sidebar transition */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  transition: width 0.3s ease, min-width 0.3s ease;
+}
+
+/* Collapsed sidebar */
+.sidebar.collapsed {
+  width: 75px;
+  min-width: 75px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Hide section headings */
+.sidebar.collapsed .sidebar-header {
+  display: none;
+}
+
+/* Hide navigation text */
+.sidebar.collapsed .nav-item span {
+  display: none;
+}
+
+/* Hide dropdown arrows */
+.sidebar.collapsed .nav-item .arrow {
+  display: none;
+}
+
+/* Center navigation icons */
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+}
+
+/* Hide footer text */
+.sidebar.collapsed .support-content,
+.sidebar.collapsed .support-card > i,
+.sidebar.collapsed .sidebar-version {
+  display: none;
+}
+
+/* Center support icon */
+.sidebar.collapsed .support-card {
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Smooth transition */
+.sidebar .nav-item i {
+  transition: transform 0.3s ease;
+}
+
 
 // Responsive
 @media (max-width: 768px) {

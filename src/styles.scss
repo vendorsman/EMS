@@ -1,1 +1,145 @@
+
 @import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* =================================
+   LIGHT THEME
+================================= */
+
+.app-shell {
+  --bg-primary: #f5f7fc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eef2ff;
+
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+
+  --border-color: #e5eaf3;
+
+  --primary-color: #635bff;
+  --primary-hover: #4f46e5;
+
+  --input-bg: #ffffff;
+  --table-header-bg: #f8faff;
+
+  --shadow-color: rgba(15, 23, 42, 0.06);
+
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+/* =================================
+   DARK THEME
+================================= */
+
+.app-shell.dark-theme {
+  --bg-primary: #0b1120;
+  --bg-secondary: #151f32;
+  --bg-tertiary: #202d45;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a3b2c7;
+
+  --border-color: #293750;
+
+  --primary-color: #938aff;
+  --primary-hover: #7c70f5;
+
+  --input-bg: #111c30;
+  --table-header-bg: #1b2940;
+
+  --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
+/* =================================
+   GLOBAL APPLICATION STYLES
+================================= */
+
+.app-shell {
+
+  .main-content {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: calc(100vh - 70px);
+  }
+
+  /* Cards and Modals */
+
+  .stat-card,
+  .table-card,
+  .department-modal,
+  .modal-content {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 20px var(--shadow-color);
+  }
+
+  /* Inputs */
+
+  input,
+  textarea,
+  select {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-secondary);
+  }
+
+  /* Tables */
+
+  table {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  table th {
+    background: var(--table-header-bg);
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+  }
+
+  table td {
+    border-color: var(--border-color);
+    color: var(--text-primary);
+  }
+
+  /* Text */
+
+  .table-header p,
+  .page-header p,
+  .stat-card p,
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+
+  /* Sidebar and Navbar */
+
+  .navbar,
+  .sidebar {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+}
+
+/* =================================
+   SMOOTH THEME TRANSITIONS
+================================= */
+
+.app-shell,
+.app-shell * {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}

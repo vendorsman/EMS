@@ -1,0 +1,247 @@
+
+<div class="department-page">
+
+    <div class="page-header">
+      <div>
+        <h1>Department Management</h1>
+        <p>Manage and organize your company departments.</p>
+      </div>
+  
+      <button class="add-btn" (click)="openAddForm()">
+        <i class="bi bi-plus-lg"></i>
+        Add Department
+      </button>
+    </div>
+  
+    <!-- Statistics -->
+    <div class="stats-grid">
+  
+      <div class="stat-card">
+        <div class="stat-icon purple">
+          <i class="bi bi-diagram-3"></i>
+        </div>
+        <div>
+          <p>Total Departments</p>
+          <h2>{{ totalDepartments }}</h2>
+        </div>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <i class="bi bi-check-circle"></i>
+        </div>
+        <div>
+          <p>Active Departments</p>
+          <h2>{{ activeDepartments }}</h2>
+        </div>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-icon red">
+          <i class="bi bi-x-circle"></i>
+        </div>
+        <div>
+          <p>Inactive Departments</p>
+          <h2>{{ inactiveDepartments }}</h2>
+        </div>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <i class="bi bi-people"></i>
+        </div>
+        <div>
+          <p>Total Employees</p>
+          <h2>{{ totalEmployees }}</h2>
+        </div>
+      </div>
+  
+    </div>
+  
+    <!-- Department Table -->
+    <div class="table-card">
+  
+      <div class="table-header">
+        <div>
+          <h2>Department Directory</h2>
+          <p>View and manage all departments</p>
+        </div>
+  
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            placeholder="Search departments..."
+            [(ngModel)]="searchText">
+        </div>
+      </div>
+  
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>DEPARTMENT ID</th>
+              <th>DEPARTMENT NAME</th>
+              <th>DEPARTMENT HEAD</th>
+              <th>LOCATION</th>
+              <th>EMPLOYEES</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            @for (department of filteredDepartments; track department.id) {
+              <tr>
+                <td class="department-id">{{ department.id }}</td>
+  
+                <td>
+                  <div class="department-name">
+                    <div class="department-avatar">
+                      {{ department.name.charAt(0).toUpperCase() }}
+                    </div>
+                    <div>
+                      <strong>{{ department.name }}</strong>
+                      <small>{{ department.description || 'No description' }}</small>
+                    </div>
+                  </div>
+                </td>
+  
+                <td>{{ department.departmentHead }}</td>
+  
+                <td>
+                  <i class="bi bi-geo-alt location-icon"></i>
+                  {{ department.location || 'Not specified' }}
+                </td>
+  
+                <td>
+                  <span class="employee-count">
+                    {{ getEmployeeCount(department.name) }}
+                  </span>
+                </td>
+  
+                <td>
+                  <button
+                    class="status-badge"
+                    [class.active]="department.status === 'Active'"
+                    [class.inactive]="department.status === 'Inactive'"
+                    (click)="toggleStatus(department)">
+                    {{ department.status }}
+                  </button>
+                </td>
+  
+                <td>
+                  <div class="action-buttons">
+                    <button class="edit-btn"
+                      (click)="editDepartment(department)"
+                      title="Edit">
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+  
+                    <button class="delete-btn"
+                      (click)="deleteDepartment(department.id)"
+                      title="Delete">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-state">
+                  <i class="bi bi-diagram-3"></i>
+                  <h3>No departments found</h3>
+                  <p>Add a department to get started.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <!-- Add / Edit Modal -->
+    @if (showForm) {
+      <div class="modal-overlay" (click)="closeForm()">
+  
+        <div class="department-modal" (click)="$event.stopPropagation()">
+  
+          <div class="modal-header">
+            <div>
+              <h2>{{ isEditing ? 'Edit Department' : 'Add Department' }}</h2>
+              <p>Enter department information below.</p>
+            </div>
+  
+            <button class="close-btn" (click)="closeForm()">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+  
+          <form #departmentNgForm="ngForm" (ngSubmit)="saveDepartment()">
+  
+            <div class="form-group">
+              <label>Department Name *</label>
+              <input
+                type="text"
+                name="name"
+                [(ngModel)]="departmentForm.name"
+                placeholder="Enter department name"
+                required>
+            </div>
+  
+            <div class="form-group">
+              <label>Department Head *</label>
+              <input
+                type="text"
+                name="departmentHead"
+                [(ngModel)]="departmentForm.departmentHead"
+                placeholder="Enter department head"
+                required>
+            </div>
+  
+            <div class="form-group">
+              <label>Description</label>
+              <textarea
+                name="description"
+                [(ngModel)]="departmentForm.description"
+                placeholder="Department description"
+                rows="3"></textarea>
+            </div>
+  
+            <div class="form-group">
+              <label>Location</label>
+              <input
+                type="text"
+                name="location"
+                [(ngModel)]="departmentForm.location"
+                placeholder="Enter location">
+            </div>
+  
+            <div class="form-group">
+              <label>Status</label>
+              <select name="status" [(ngModel)]="departmentForm.status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+  
+            <div class="modal-actions">
+              <button type="button" class="cancel-btn" (click)="closeForm()">
+                Cancel
+              </button>
+  
+              <button
+                type="submit"
+                class="save-btn"
+                [disabled]="departmentNgForm.invalid">
+                {{ isEditing ? 'Update Department' : 'Save Department' }}
+              </button>
+            </div>
+  
+          </form>
+        </div>
+      </div>
+    }
+  
+  </div>
+  

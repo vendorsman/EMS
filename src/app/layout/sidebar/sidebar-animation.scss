@@ -1,0 +1,142 @@
+/* =================================
+   SIDEBAR ANIMATIONS
+================================= */
+
+// Navigation hover animation
+.nav-item {
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s cubic-bezier(.2, .8, .2, 1);
+  
+    &:hover {
+      transform: translateX(3px);
+  
+      > i:first-child {
+        transform: translateY(-2px) scale(1.1);
+      }
+  
+      > span:first-of-type {
+        transform: translateX(3px);
+        letter-spacing: 0.15px;
+      }
+    }
+  
+    > i:first-child {
+      transition: transform 0.35s ease, color 0.3s ease;
+    }
+  
+    > span:first-of-type {
+      transition: transform 0.3s ease, letter-spacing 0.3s ease;
+    }
+  
+    &:active {
+      transform: translateX(2px) scale(0.98);
+    }
+  }
+  
+  // Active indicator animation
+  .nav-item.active::before {
+    animation: activeIndicator 0.35s ease both;
+  }
+  
+  @keyframes activeIndicator {
+    from {
+      transform: scaleY(0.2);
+      opacity: 0;
+    }
+  
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+  
+  // Dropdown arrow animation
+  .arrow {
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  
+  .nav-item:hover .arrow {
+    transform: rotate(-15deg);
+  }
+  
+  // Notification badge pulse
+  .menu-badge {
+    animation: badgePulse 2.5s ease-in-out infinite;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  
+  .nav-item:hover .menu-badge {
+    transform: scale(1.1);
+  }
+  
+  @keyframes badgePulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.12);
+    }
+  
+    50% {
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0);
+    }
+  }
+  
+  // Support card animation
+  .support-card {
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+  
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 18px rgba(37, 99, 235, 0.08);
+  
+      .support-icon {
+        transform: rotate(-8deg) scale(1.08);
+      }
+  
+      > i {
+        transform: translate(2px, -2px);
+      }
+    }
+  
+    .support-icon,
+    > i {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+  }
+  
+  // Section label subtle animation
+  .section-label {
+    transition: color 0.3s ease;
+  }
+  
+  // Sidebar entrance animation
+  .sidebar {
+    animation: sidebarEnter 0.4s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  
+  @keyframes sidebarEnter {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  // Accessibility
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar *,
+    .sidebar *::before,
+    .sidebar *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  

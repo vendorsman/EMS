@@ -1,10 +1,20 @@
+
 <header class="navbar">
 
   <!-- Left Section -->
   <div class="navbar-left">
 
-    <button class="menu-btn" aria-label="Toggle sidebar">
-      <i class="icon-menu">☰</i>
+    <button
+      class="menu-toggle"
+      (click)="toggleSidebar.emit()"
+      aria-label="Toggle sidebar">
+
+      <span class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+
     </button>
 
     <div class="brand">
@@ -13,7 +23,7 @@
       </div>
 
       <div class="brand-info">
-        <h2>EMS</h2>
+        <h2>EM</h2>
         <p>Employee Management</p>
       </div>
     </div>
@@ -42,7 +52,6 @@
     </button>
 
     <div class="profile-section">
-
       <div class="avatar">RR</div>
 
       <div class="profile-info">
@@ -53,7 +62,6 @@
       <button class="dropdown-btn" aria-label="Profile menu">
         ▾
       </button>
-
     </div>
 
   </div>
