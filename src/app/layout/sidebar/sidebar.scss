@@ -11,7 +11,8 @@ $sidebar-bg: #ffffff;
 // Sidebar
 .sidebar {
   width: 260px;
-  height: calc(100vh - 72px);
+  min-width: 260px;
+  height: 100%;
   background: $sidebar-bg;
 
   display: flex;
@@ -20,18 +21,10 @@ $sidebar-bg: #ffffff;
   padding: 20px 14px;
   border-right: 1px solid $border;
 
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden;
+  flex-shrink: 0;
 
-  // Custom scrollbar
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 10px;
-  }
+  transition: width 0.3s ease, min-width 0.3s ease;
 }
 
 // Section Header
@@ -142,7 +135,8 @@ $sidebar-bg: #ffffff;
 // Footer
 .sidebar-footer {
   margin-top: auto;
-  padding-top: 25px;
+  padding-top: 8px;
+  flex-shrink: 0;
 }
 
 // Support Card
@@ -204,20 +198,6 @@ $sidebar-bg: #ffffff;
     color: $text-muted;
     font-size: 13px;
   }
-}
-
-// Version
-.sidebar-version {
-  display: flex;
-  justify-content: space-between;
-
-  padding: 16px 5px 0;
-  margin-top: 15px;
-
-  border-top: 1px solid $border;
-
-  font-size: 10px;
-  color: $text-muted;
 }
 
 //toggle

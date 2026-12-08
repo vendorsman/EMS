@@ -1,19 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Navbar } from './layout/navbar/navbar';
-import { Sidebar } from './layout/sidebar/sidebar';
+import { Component, } from '@angular/core';
+import { MainLayout } from './layout/main-layout/main-layout';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Navbar, Sidebar],
+  imports: [MainLayout],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  isSidebarCollapsed = signal(false);
-  toggleSidebar(): void {
-    this.isSidebarCollapsed.update(value => !value);
-  }
-
 }
