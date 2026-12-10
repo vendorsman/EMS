@@ -729,6 +729,60 @@ table {
   }
 }
 
+//Error Message
+
+/* =====================================
+   FORM VALIDATION - ERROR STYLES
+===================================== */
+
+.form-group {
+  .error-message {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-top: 6px;
+    animation: errorFadeIn 0.25s ease-in-out;
+  }
+
+  input.invalid,
+  select.invalid {
+    border: 1px solid #dc2626 !important;
+    background-color: #fff5f5 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+  }
+
+  input.invalid:focus,
+  select.invalid:focus {
+    border-color: #dc2626 !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+  }
+}
+
+/* Error message animation */
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Disabled Save Button */
+.save-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
 @media (max-width: 500px) {
   .stats-grid {
     grid-template-columns: 1fr;

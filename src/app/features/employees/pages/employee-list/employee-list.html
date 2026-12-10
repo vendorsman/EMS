@@ -1,422 +1,493 @@
-
 <div class="employee-page">
 
-    <!-- Page Heading -->
-    <div class="page-header">
-      <div>
-        <div class="breadcrumb">Main Menu / Employees</div>
-        <h1>Employee Management</h1>
-        <p>Manage your workforce, employee details and information.</p>
-      </div>
-  
-      <button class="add-btn" (click)="openAddForm()">
-        <i class="bi bi-plus-lg"></i>
-        Add Employee
-      </button>
+  <!-- Page Heading -->
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">Main Menu / Employees</div>
+      <h1>Employee Management</h1>
+      <p>Manage your workforce, employee details and information.</p>
     </div>
-  
-    <!-- Statistics Cards -->
-    <div class="stats-grid">
-  
-      <div class="stat-card">
-        <div class="stat-icon blue">
-          <i class="bi bi-people-fill"></i>
-        </div>
-        <div class="stat-details">
-          <span>Total Employees</span>
-          <h2>{{ totalEmployees }}</h2>
-        </div>
-      </div>
-  
-      <div class="stat-card">
-        <div class="stat-icon green">
-          <i class="bi bi-person-check-fill"></i>
-        </div>
-        <div class="stat-details">
-          <span>Active Employees</span>
-          <h2>{{ activeEmployeesCount }}</h2>
-        </div>
-      </div>
-  
-      <div class="stat-card">
-        <div class="stat-icon orange">
-          <i class="bi bi-person-dash-fill"></i>
-        </div>
-        <div class="stat-details">
-          <span>Inactive Employees</span>
-          <h2>{{ inactiveEmployeesCount }}</h2>
-        </div>
-      </div>
-  
-      <div class="stat-card">
-        <div class="stat-icon purple">
-          <i class="bi bi-building"></i>
-        </div>
-        <div class="stat-details">
-          <span>Departments</span>
-          <h2>{{ departmentCount }}</h2>
-        </div>
-      </div>
-  
-    </div>
-  
-    <!-- Employee Directory -->
-    <div class="employee-card">
-  
-      <div class="table-header">
-        <div>
-          <h3>Employee Directory</h3>
-          <p>View and manage all registered employees.</p>
-        </div>
-  
-        <div class="search-box">
-          <i class="bi bi-search"></i>
-  
-          <input
-            type="text"
-            [(ngModel)]="searchText"
-            placeholder="Search by name, ID, designation...">
-        </div>
-      </div>
-  
-      <!-- Table -->
-      <div class="table-responsive">
-  
-        <table>
-  
-          <thead>
-            <tr>
-              <th>EMPLOYEE</th>
-              <th>EMPLOYEE ID</th>
-              <th>DESIGNATION</th>
-              <th>DEPARTMENT</th>
-              <th>EXPERIENCE</th>
-              <th>JOINING DATE</th>
-              <th>STATUS</th>
-              <th>ACTIONS</th>
-            </tr>
-          </thead>
-  
-          <tbody>
-  
-            @for (employee of filteredEmployees; track employee.id) {
-  
-              <tr>
-  
-                <!-- Employee -->
-                <td>
-                  <div class="employee-info">
-  
-                    <div class="avatar">
-                      {{ employee.name.charAt(0).toUpperCase() }}
-                    </div>
-  
-                    <div class="employee-details">
-                      <strong>{{ employee.name }}</strong>
-                      <small>{{ employee.email }}</small>
-                    </div>
-  
-                  </div>
-                </td>
-  
-                <!-- ID -->
-                <td>
-                  <span class="employee-id">
-                    {{ employee.id }}
-                  </span>
-                </td>
-  
-                <!-- Designation -->
-                <td>{{ employee.designation }}</td>
-  
-                <!-- Department -->
-                <td>
-                  <span class="department-tag">
-                    {{ employee.department }}
-                  </span>
-                </td>
-  
-                <!-- Experience -->
-                <td>
-                  <strong>{{ employee.experience }}</strong>
-                  <span class="years">years</span>
-                </td>
-  
-                <!-- Joining Date -->
-                <td>
-                  {{ employee.joiningDate | date:'dd MMM yyyy' }}
-                </td>
-  
-                <!-- Status -->
-                <td>
-                  <button
-                    class="status"
-                    [class.active]="employee.status === 'Active'"
-                    [class.inactive]="employee.status === 'Inactive'"
-                    (click)="toggleStatus(employee)"
-                    [title]="'Change status of ' + employee.name">
-  
-                    <span class="status-dot"></span>
-                    {{ employee.status }}
-  
-                  </button>
-                </td>
-  
-                <!-- Actions -->
-                <td>
-                  <div class="actions">
-  
-                    <button
-                      class="action-btn edit-btn"
-                      title="Edit employee"
-                      (click)="editEmployee(employee)">
-                      <i class="bi bi-pencil-square"></i>
-                    </button>
-  
-                    <button
-                      class="action-btn delete-btn"
-                      title="Delete employee"
-                      (click)="deleteEmployee(employee.id)">
-                      <i class="bi bi-trash3"></i>
-                    </button>
-  
-                  </div>
-                </td>
-  
-              </tr>
-  
-            } @empty {
-  
-              <tr>
-                <td colspan="8">
-                  <div class="empty-state">
-                    <i class="bi bi-people"></i>
-                    <h3>No employees found</h3>
-                    <p>
-                      {{
-                        searchText
-                          ? 'Try another search keyword.'
-                          : 'Start by adding your first employee.'
-                      }}
-                    </p>
-                  </div>
-                </td>
-              </tr>
-  
-            }
-  
-          </tbody>
-  
-        </table>
-  
-      </div>
-  
-      <!-- Table Footer -->
-      <div class="table-footer">
-        <span>
-          Showing <strong>{{ filteredEmployees.length }}</strong>
-          of <strong>{{ totalEmployees }}</strong> employees
-        </span>
-      </div>
-  
-    </div>
-  
+
+    <button class="add-btn" (click)="openAddForm()">
+      <i class="bi bi-plus-lg"></i>
+      Add New Employee
+    </button>
   </div>
-  
-  
-  <!-- Add / Edit Employee Modal -->
-  
-  @if (showForm) {
-  
-    <div class="modal-overlay" (click)="closeForm()">
-  
-      <div
-        class="employee-modal"
-        (click)="$event.stopPropagation()">
-  
-        <!-- Modal Heading -->
-        <div class="modal-header">
-  
-          <div>
-            <span class="modal-label">
-              EMPLOYEE INFORMATION
-            </span>
-  
-            <h2>
-              {{ isEditing ? 'Edit Employee' : 'Add New Employee' }}
-            </h2>
-  
-            <p>
-              {{
-                isEditing
-                  ? 'Update the employee information below.'
-                  : 'Enter the details of your new employee.'
-              }}
-            </p>
-          </div>
-  
-          <button
-            type="button"
-            class="close-btn"
-            (click)="closeForm()">
-  
-            <i class="bi bi-x-lg"></i>
-  
-          </button>
-  
-        </div>
-  
-        <!-- Form -->
-        <form
-          #employeeNgForm="ngForm"
-          (ngSubmit)="saveEmployee()">
-  
-          <!-- Employee ID -->
-          @if (isEditing) {
-            <div class="form-group full-width">
-              <label>Employee ID</label>
-  
-              <input
-                type="text"
-                [value]="employeeForm.id"
-                disabled>
-            </div>
-          }
-  
-          <div class="form-grid">
-  
-            <!-- Name -->
-            <div class="form-group">
-              <label>Full Name <span>*</span></label>
-  
-              <input
-                type="text"
-                name="name"
-                [(ngModel)]="employeeForm.name"
-                required
-                minlength="2"
-                placeholder="Enter employee name">
-            </div>
-  
-            <!-- Email -->
-            <div class="form-group">
-              <label>Email Address <span>*</span></label>
-  
-              <input
-                type="email"
-                name="email"
-                [(ngModel)]="employeeForm.email"
-                required
-                email
-                placeholder="employee@company.com">
-            </div>
-  
-            <!-- Designation -->
-            <div class="form-group">
-              <label>Designation <span>*</span></label>
-  
-              <input
-                type="text"
-                name="designation"
-                [(ngModel)]="employeeForm.designation"
-                required
-                placeholder="e.g. Software Developer">
-            </div>
-  
-            <!-- Department -->
-            <div class="form-group">
-              <label>Department <span>*</span></label>
-  
-              <select
-                name="department"
-                [(ngModel)]="employeeForm.department"
-                required>
-  
-                <option value="" disabled>
-                  Select department
-                </option>
-  
-                @for (department of departments; track department) {
-                  <option [value]="department">
-                    {{ department }}
-                  </option>
-                }
-  
-              </select>
-            </div>
-  
-            <!-- Experience -->
-            <div class="form-group">
-              <label>Experience (Years) <span>*</span></label>
-  
-              <input
-                type="number"
-                name="experience"
-                [(ngModel)]="employeeForm.experience"
-                required
-                min="0"
-                max="60"
-                step="0.5"
-                placeholder="e.g. 2">
-            </div>
-  
-            <!-- Joining Date -->
-            <div class="form-group">
-              <label>Joining Date <span>*</span></label>
-  
-              <input
-                type="date"
-                name="joiningDate"
-                [(ngModel)]="employeeForm.joiningDate"
-                required>
-            </div>
-  
-            <!-- Status -->
-            <div class="form-group">
-              <label>Employee Status</label>
-  
-              <select
-                name="status"
-                [(ngModel)]="employeeForm.status">
-  
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-  
-              </select>
-            </div>
-  
-          </div>
-  
-          <!-- Modal Footer -->
-          <div class="modal-actions">
-  
-            <button
-              type="button"
-              class="cancel-btn"
-              (click)="closeForm()">
-  
-              Cancel
-  
-            </button>
-  
-            <button
-              type="submit"
-              class="save-btn"
-              [disabled]="employeeNgForm.invalid">
-  
-              <i class="bi bi-check-circle"></i>
-  
-              {{ isEditing ? 'Update Employee' : 'Save Employee' }}
-  
-            </button>
-  
-          </div>
-  
-        </form>
-  
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="bi bi-people-fill"></i>
       </div>
-  
+      <div class="stat-details">
+        <span>Total Employees</span>
+        <h2>{{ totalEmployees }}</h2>
+      </div>
     </div>
-  
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="bi bi-person-check-fill"></i>
+      </div>
+      <div class="stat-details">
+        <span>Active Employees</span>
+        <h2>{{ activeEmployeesCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <i class="bi bi-person-dash-fill"></i>
+      </div>
+      <div class="stat-details">
+        <span>Inactive Employees</span>
+        <h2>{{ inactiveEmployeesCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="bi bi-building"></i>
+      </div>
+      <div class="stat-details">
+        <span>Departments</span>
+        <h2>{{ departmentCount }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Employee Directory -->
+  <div class="employee-card">
+
+    <div class="table-header">
+      <div>
+        <h3>Employee Directory</h3>
+        <p>View and manage all registered employees.</p>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+
+        <input type="text" [(ngModel)]="searchText" placeholder="Search by name, ID, designation...">
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>EMPLOYEE</th>
+            <th>EMPLOYEE ID</th>
+            <th>DESIGNATION</th>
+            <th>DEPARTMENT</th>
+            <th>EXPERIENCE</th>
+            <th>JOINING DATE</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (employee of filteredEmployees; track employee.id) {
+
+          <tr>
+
+            <!-- Employee -->
+            <td>
+              <div class="employee-info">
+
+                <div class="avatar">
+                  {{ employee.name.charAt(0).toUpperCase() }}
+                </div>
+
+                <div class="employee-details">
+                  <strong>{{ employee.name }}</strong>
+                  <small>{{ employee.email }}</small>
+                </div>
+
+              </div>
+            </td>
+
+            <!-- ID -->
+            <td>
+              <span class="employee-id">
+                {{ employee.id }}
+              </span>
+            </td>
+
+            <!-- Designation -->
+            <td>{{ employee.designation }}</td>
+
+            <!-- Department -->
+            <td>
+              <span class="department-tag">
+                {{ employee.department }}
+              </span>
+            </td>
+
+            <!-- Experience -->
+            <td>
+              <strong>{{ employee.experience }}</strong>
+              <span class="years">years</span>
+            </td>
+
+            <!-- Joining Date -->
+            <td>
+              {{ employee.joiningDate | date:'dd MMM yyyy' }}
+            </td>
+
+            <!-- Status -->
+            <td>
+              <button class="status" [class.active]="employee.status === 'Active'"
+                [class.inactive]="employee.status === 'Inactive'" (click)="toggleStatus(employee)"
+                [title]="'Change status of ' + employee.name">
+
+                <span class="status-dot"></span>
+                {{ employee.status }}
+
+              </button>
+            </td>
+            
+
+            <!-- Actions -->
+            <td>
+              <div class="actions">
+
+                <button class="action-btn edit-btn" title="Edit employee" (click)="editEmployee(employee)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <button class="action-btn delete-btn" title="Delete employee" (click)="deleteEmployee(employee.id)">
+                  <i class="bi bi-trash3"></i>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          } @empty {
+
+          <tr>
+            <td colspan="8">
+              <div class="empty-state">
+                <i class="bi bi-people"></i>
+                <h3>No employees found</h3>
+                <p>
+                  {{
+                  searchText
+                  ? 'Try another search keyword.'
+                  : 'Start by adding your first employee.'
+                  }}
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- Table Footer -->
+    <div class="table-footer">
+      <span>
+        Showing <strong>{{ filteredEmployees.length }}</strong>
+        of <strong>{{ totalEmployees }}</strong> employees
+      </span>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Add / Edit Employee Modal -->
+
+@if (showForm) {
+
+<div class="modal-overlay" (click)="closeForm()">
+
+  <div class="employee-modal" (click)="$event.stopPropagation()">
+
+    <!-- Modal Heading -->
+    <div class="modal-header">
+
+      <div>
+        <span class="modal-label">
+          EMPLOYEE INFORMATION
+        </span>
+
+        <h2>
+          {{ isEditing ? 'Edit Employee' : 'Add New Employee' }}
+        </h2>
+
+        <p>
+          {{
+          isEditing
+          ? 'Update the employee information below.'
+          : 'Enter the details of your new employee.'
+          }}
+        </p>
+      </div>
+
+      <button type="button" class="close-btn" (click)="closeForm()">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+    <!-- Form -->
+   
+<form #employeeNgForm="ngForm"
+      (ngSubmit)="saveEmployee(employeeNgForm)"
+      novalidate>
+
+  <!-- Employee ID -->
+  @if (isEditing) {
+    <div class="form-group full-width">
+      <label>Employee ID</label>
+      <input type="text" [value]="employeeForm.id" disabled>
+    </div>
   }
-  
+
+  <div class="form-grid">
+
+    <!-- NAME -->
+    <div class="form-group">
+      <label>Full Name <span>*</span></label>
+
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="employeeForm.name"
+        #name="ngModel"
+        required
+        minlength="3"
+        maxlength="50"
+        pattern="^(?=.*[A-Za-z])[A-Za-z\s.'-]+$"
+        placeholder="Enter employee name"
+        [class.invalid]="name.invalid && (name.touched || employeeNgForm.submitted)"
+      >
+
+      @if (name.invalid && (name.touched || employeeNgForm.submitted)) {
+        <small class="error-message">
+          @if (name.errors?.['required']) {
+            Name is required.
+          } @else if (name.errors?.['minlength']) {
+            Name must contain at least 3 characters.
+          } @else if (name.errors?.['pattern']) {
+            Enter a valid name using letters only.
+          }
+        </small>
+      }
+    </div>
+
+    <!-- EMAIL -->
+    <div class="form-group">
+      <label>Email Address <span>*</span></label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="employeeForm.email"
+        #email="ngModel"
+        required
+        email
+        maxlength="100"
+        placeholder="employee@company.com"
+        [class.invalid]="(email.invalid || isDuplicateEmail()) && (email.touched || employeeNgForm.submitted)"
+      >
+
+      @if (email.invalid && (email.touched || employeeNgForm.submitted)) {
+        <small class="error-message">
+          @if (email.errors?.['required']) {
+            Email address is required.
+          } @else if (email.errors?.['email']) {
+            Enter a valid email address.
+          }
+        </small>
+      } @else if (isDuplicateEmail() && (email.dirty || email.touched)) {
+        <small class="error-message">
+          This email is already registered.
+        </small>
+      }
+    </div>
+
+    <!-- DESIGNATION -->
+    <div class="form-group">
+      <label>Designation <span>*</span></label>
+
+      <input
+        type="text"
+        name="designation"
+        [(ngModel)]="employeeForm.designation"
+        #designation="ngModel"
+        required
+        minlength="2"
+        maxlength="60"
+        pattern="^[A-Za-z][A-Za-z0-9\s&./-]*$"
+        placeholder="e.g. Software Developer"
+        [class.invalid]="designation.invalid && (designation.touched || employeeNgForm.submitted)"
+      >
+
+      @if (designation.invalid && (designation.touched || employeeNgForm.submitted)) {
+        <small class="error-message">
+          @if (designation.errors?.['required']) {
+            Designation is required.
+          } @else if (designation.errors?.['minlength']) {
+            Enter at least 2 characters.
+          } @else {
+            Enter a valid designation.
+          }
+        </small>
+      }
+    </div>
+
+    <!-- DEPARTMENT -->
+    <div class="form-group">
+      <label>Department <span>*</span></label>
+
+      <select
+        name="department"
+        [(ngModel)]="employeeForm.department"
+        #department="ngModel"
+        required
+        [class.invalid]="department.invalid && (department.touched || employeeNgForm.submitted)"
+      >
+        <option value="" disabled>Select department</option>
+
+        @for (item of departments; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+
+      @if (department.invalid && (department.touched || employeeNgForm.submitted)) {
+        <small class="error-message">
+          Please select a department.
+        </small>
+      }
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="form-group">
+      <label>Experience (Years) <span>*</span></label>
+
+      <input
+        type="number"
+        name="experience"
+        [(ngModel)]="employeeForm.experience"
+        #experience="ngModel"
+        required
+        min="0"
+        max="50"
+        step="0.5"
+        placeholder="e.g. 2"
+        [class.invalid]="experience.invalid && (experience.touched || employeeNgForm.submitted)"
+      >
+
+      @if (experience.invalid && (experience.touched || employeeNgForm.submitted)) {
+        <small class="error-message">
+          @if (experience.errors?.['required']) {
+            Experience is required.
+          } @else if (experience.errors?.['min']) {
+            Experience cannot be negative.
+          } @else if (experience.errors?.['max']) {
+            Maximum experience is 50 years.
+          } @else {
+            Enter a valid experience.
+          }
+        </small>
+      }
+    </div>
+
+    <!-- JOINING DATE -->
+    <div class="form-group">
+      <label>Joining Date <span>*</span></label>
+
+      <input
+        type="date"
+        name="joiningDate"
+        [(ngModel)]="employeeForm.joiningDate"
+        #joiningDate="ngModel"
+        required
+        min="1900-01-01"
+        [max]="today"
+        [class.invalid]="(joiningDate.invalid || (joiningDate.value && !isValidJoiningDate(joiningDate.value))) && (joiningDate.touched || employeeNgForm.submitted)"
+      >
+
+      @if (joiningDate.invalid && (joiningDate.touched || employeeNgForm.submitted)) {
+        <small class="error-message">
+          @if (joiningDate.errors?.['required']) {
+            Joining date is required.
+          } @else if (joiningDate.errors?.['max']) {
+            Joining date cannot be in the future.
+          } @else if (joiningDate.errors?.['min']) {
+            Joining year must be 1900 or later.
+          } @else {
+            Enter a valid joining date.
+          }
+        </small>
+      } @else if (joiningDate.value && !isValidJoiningDate(joiningDate.value) && (joiningDate.touched || employeeNgForm.submitted)) {
+        <small class="error-message">
+          Invalid joining date. Select a valid date not later than today.
+        </small>
+      }
+    </div>
+
+    <!-- STATUS -->
+    <div class="form-group">
+      <label>Employee Status</label>
+
+      <select
+        name="status"
+        [(ngModel)]="employeeForm.status"
+      >
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="modal-actions">
+
+    <button
+      type="button"
+      class="cancel-btn"
+      (click)="closeForm()"
+    >
+      Cancel
+    </button>
+
+    <button
+      type="submit"
+      class="save-btn"
+      [disabled]="employeeNgForm.invalid || isDuplicateEmail()"
+    >
+      <i class="bi bi-check-circle"></i>
+      {{ isEditing ? 'Update Employee' : 'Save Employee' }}
+    </button>
+
+  </div>
+
+</form>
+
+  </div>
+
+</div>
+
+}

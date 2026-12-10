@@ -13,10 +13,10 @@ import { Sidebar } from '../sidebar/sidebar';
 })
 export class MainLayout {
 
-  isSidebarCollapsed = signal(false);
+   isSidebarCollapsed = false;
 
   toggleSidebar(): void {
-    this.isSidebarCollapsed.update(value => !value);
+    this.isSidebarCollapsed = !this.isSidebarCollapsed;
   }
 
 }

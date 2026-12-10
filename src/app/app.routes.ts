@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -23,6 +24,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/departments/pages/department-list/department-list')
         .then(m => m.DepartmentList)
+  },
+  {
+    path: 'interns',
+    loadComponent: () =>
+      import('./features/interns/interns')
+        .then(m => m.Interns)
   },
   {
     path: '**',

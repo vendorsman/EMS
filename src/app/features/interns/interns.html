@@ -1,0 +1,317 @@
+
+<div class="intern-page">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <div class="breadcrumb">Main Menu / Interns</div>
+        <h1>Intern Management</h1>
+        <p>Manage interns, internship programs and their progress.</p>
+      </div>
+  
+      <button class="add-btn" (click)="openAddForm()">
+        <i class="bi bi-plus-lg"></i>
+        Add Intern
+      </button>
+    </div>
+  
+    <!-- Statistics -->
+    <div class="stats-grid">
+  
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <i class="bi bi-people"></i>
+        </div>
+        <div>
+          <span>Total Interns</span>
+          <h2>{{ totalInterns }}</h2>
+        </div>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <i class="bi bi-person-check"></i>
+        </div>
+        <div>
+          <span>Active Interns</span>
+          <h2>{{ activeInterns }}</h2>
+        </div>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-icon purple">
+          <i class="bi bi-mortarboard"></i>
+        </div>
+        <div>
+          <span>Completed</span>
+          <h2>{{ completedInterns }}</h2>
+        </div>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-icon orange">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        <div>
+          <span>Upcoming</span>
+          <h2>{{ upcomingInterns }}</h2>
+        </div>
+      </div>
+  
+    </div>
+  
+    <!-- Intern Table -->
+    <div class="content-card">
+  
+      <div class="table-header">
+        <div>
+          <h3>Intern Directory</h3>
+          <p>View and manage all registered interns.</p>
+        </div>
+  
+        <div class="filters">
+  
+          <input
+            type="text"
+            placeholder="Search interns..."
+            [(ngModel)]="searchText"
+          />
+  
+          <select [(ngModel)]="selectedDepartment">
+            <option value="All">All Departments</option>
+            @for (department of departments; track department) {
+              <option [value]="department">{{ department }}</option>
+            }
+          </select>
+  
+          <select [(ngModel)]="selectedStatus">
+            <option value="All">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Completed">Completed</option>
+            <option value="Upcoming">Upcoming</option>
+          </select>
+  
+        </div>
+      </div>
+  
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>INTERN</th>
+              <th>COLLEGE</th>
+              <th>DEPARTMENT</th>
+              <th>MENTOR</th>
+              <th>START DATE</th>
+              <th>END DATE</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+  
+            @for (intern of filteredInterns; track intern.id) {
+              <tr>
+  
+                <td>
+                  <div class="intern-info">
+                    <div class="avatar">
+                      {{ intern.name.charAt(0) }}
+                    </div>
+  
+                    <div>
+                      <strong>{{ intern.name }}</strong>
+                      <small>{{ intern.email }}</small>
+                    </div>
+                  </div>
+                </td>
+  
+                <td>{{ intern.college }}</td>
+  
+                <td>{{ intern.department }}</td>
+  
+                <td>{{ intern.mentor }}</td>
+  
+                <td>{{ intern.startDate }}</td>
+  
+                <td>{{ intern.endDate }}</td>
+  
+                <td>
+                  <span class="status"
+                    [class.active]="intern.status === 'Active'"
+                    [class.completed]="intern.status === 'Completed'"
+                    [class.upcoming]="intern.status === 'Upcoming'">
+                    {{ intern.status }}
+                  </span>
+                </td>
+  
+                <td>
+                  <div class="actions">
+                    <button title="View" (click)="viewIntern(intern)">
+                      <i class="bi bi-eye"></i>
+                    </button>
+  
+                    <button title="Edit" (click)="editIntern(intern)">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+  
+                    <button title="Delete" class="delete"
+                      (click)="deleteIntern(intern.id)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+  
+              </tr>
+            }
+  
+            @empty {
+              <tr>
+                <td colspan="8" class="empty-state">
+                  <i class="bi bi-person-x"></i>
+                  <p>No interns found.</p>
+                </td>
+              </tr>
+            }
+  
+          </tbody>
+        </table>
+      </div>
+  
+      <div class="table-footer">
+        Showing {{ filteredInterns.length }} of {{ totalInterns }} interns
+      </div>
+  
+    </div>
+  
+    <!-- Add / Edit / View Modal -->
+    @if (showForm) {
+  
+      <div class="modal-overlay">
+  
+        <div class="modal-card">
+  
+          <div class="modal-header">
+            <div>
+              <h2>
+                {{ isViewMode ? 'Intern Details' :
+                   isEditMode ? 'Edit Intern' : 'Add New Intern' }}
+              </h2>
+              <p>Enter the intern's information below.</p>
+            </div>
+  
+            <button class="close-btn" (click)="closeForm()">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+  
+          <form #internFormRef="ngForm" (ngSubmit)="saveIntern()">
+  
+            <div class="form-grid">
+  
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="name"
+                  [(ngModel)]="internForm.name"
+                  placeholder="Enter full name"
+                  required [disabled]="isViewMode">
+              </div>
+  
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" name="email"
+                  [(ngModel)]="internForm.email"
+                  placeholder="Enter email"
+                  required email [disabled]="isViewMode">
+              </div>
+  
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone"
+                  [(ngModel)]="internForm.phone"
+                  placeholder="Enter phone number"
+                  required [disabled]="isViewMode">
+              </div>
+  
+              <div class="form-group">
+                <label>College *</label>
+                <input type="text" name="college"
+                  [(ngModel)]="internForm.college"
+                  placeholder="Enter college name"
+                  required [disabled]="isViewMode">
+              </div>
+  
+              <div class="form-group">
+                <label>Department *</label>
+                <select name="department"
+                  [(ngModel)]="internForm.department"
+                  required [disabled]="isViewMode">
+                  <option value="" disabled>Select department</option>
+                  @for (department of departments; track department) {
+                    <option [value]="department">{{ department }}</option>
+                  }
+                </select>
+              </div>
+  
+              <div class="form-group">
+                <label>Assigned Mentor *</label>
+                <input type="text" name="mentor"
+                  [(ngModel)]="internForm.mentor"
+                  placeholder="Enter mentor name"
+                  required [disabled]="isViewMode">
+              </div>
+  
+              <div class="form-group">
+                <label>Start Date *</label>
+                <input type="date" name="startDate"
+                  [(ngModel)]="internForm.startDate"
+                  required [disabled]="isViewMode">
+              </div>
+  
+              <div class="form-group">
+                <label>End Date *</label>
+                <input type="date" name="endDate"
+                  [(ngModel)]="internForm.endDate"
+                  required [disabled]="isViewMode">
+              </div>
+  
+              <div class="form-group full-width">
+                <label>Internship Status</label>
+                <select name="status"
+                  [(ngModel)]="internForm.status"
+                  [disabled]="isViewMode">
+                  <option value="Upcoming">Upcoming</option>
+                  <option value="Active">Active</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+  
+            </div>
+  
+            <div class="modal-footer">
+  
+              <button type="button" class="cancel-btn"
+                (click)="closeForm()">
+                {{ isViewMode ? 'Close' : 'Cancel' }}
+              </button>
+  
+              @if (!isViewMode) {
+                <button type="submit" class="save-btn"
+                  [disabled]="internFormRef.invalid">
+                  {{ isEditMode ? 'Update Intern' : 'Save Intern' }}
+                </button>
+              }
+  
+            </div>
+  
+          </form>
+  
+        </div>
+  
+      </div>
+  
+    }
+  
+  </div>
+  

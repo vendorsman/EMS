@@ -21,66 +21,64 @@
       </div>
     </div>
   
-    <!-- Statistics Cards -->
-    <div class="stats-grid">
-  
-      <div class="stat-card">
-        <div class="stat-top">
-          <div class="stat-icon employees">
-            <i class="bi bi-people"></i>
-          </div>
-          <span class="stat-change positive">
-            <i class="bi bi-arrow-up"></i> 12.5%
-          </span>
-        </div>
-        <h3>Total Employees</h3>
-        <h2>248</h2>
-        <p>Compared to last month</p>
+    
+<!-- Statistics Cards -->
+<div class="stats-grid">
+
+  <!-- Total Employees -->
+  <div class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon employees">
+        <i class="bi bi-people"></i>
       </div>
-  
-      <div class="stat-card">
-        <div class="stat-top">
-          <div class="stat-icon attendance">
-            <i class="bi bi-person-check"></i>
-          </div>
-          <span class="stat-change positive">
-            <i class="bi bi-arrow-up"></i> 8.2%
-          </span>
-        </div>
-        <h3>Present Today</h3>
-        <h2>216</h2>
-        <p>87.1% attendance rate</p>
-      </div>
-  
-      <div class="stat-card">
-        <div class="stat-top">
-          <div class="stat-icon leaves">
-            <i class="bi bi-calendar2-week"></i>
-          </div>
-          <span class="stat-change negative">
-            <i class="bi bi-arrow-down"></i> 3.4%
-          </span>
-        </div>
-        <h3>On Leave</h3>
-        <h2>18</h2>
-        <p>Employees on leave today</p>
-      </div>
-  
-      <div class="stat-card">
-        <div class="stat-top">
-          <div class="stat-icon departments">
-            <i class="bi bi-building"></i>
-          </div>
-          <span class="stat-change positive">
-            <i class="bi bi-arrow-up"></i> 4.8%
-          </span>
-        </div>
-        <h3>Departments</h3>
-        <h2>12</h2>
-        <p>Across the organization</p>
-      </div>
-  
     </div>
+
+    <h3>Total Employees</h3>
+    <h2>{{ totalEmployees }}</h2>
+    <p>Employees in your organization</p>
+  </div>
+
+  <!-- Active Employees -->
+  <div class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon attendance">
+        <i class="bi bi-person-check"></i>
+      </div>
+    </div>
+
+    <h3>Active Employees</h3>
+    <h2>{{ activeEmployees }}</h2>
+    <p>Currently active employees</p>
+  </div>
+
+  <!-- Inactive Employees -->
+  <div class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon leaves">
+        <i class="bi bi-person-x"></i>
+      </div>
+    </div>
+
+    <h3>Inactive Employees</h3>
+    <h2>{{ inactiveEmployees }}</h2>
+    <p>Currently inactive employees</p>
+  </div>
+
+  <!-- Departments -->
+  <div class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon departments">
+        <i class="bi bi-building"></i>
+      </div>
+    </div>
+
+    <h3>Departments</h3>
+    <h2>{{ departmentCount }}</h2>
+    <p>Departments with employees</p>
+  </div>
+
+</div>
+
   
     <!-- Main Content -->
     <div class="dashboard-grid">
