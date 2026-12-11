@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -10,19 +9,19 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     loadComponent: () =>
-      import('./features/dashboard/pages/dashboard/dashboard')
+      import('./features/dashboard/dashboard')
         .then(m => m.Dashboard)
   },
   {
     path: 'employees',
     loadComponent: () =>
-      import('./features/employees/pages/employee-list/employee-list')
+      import('./features/employees/employee-list')
         .then(m => m.EmployeeList)
   },
   {
-    path: 'departments',
+    path: 'department',
     loadComponent: () =>
-      import('./features/departments/pages/department-list/department-list')
+      import('./features/department/department-list')
         .then(m => m.DepartmentList)
   },
   {
@@ -30,6 +29,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/interns/interns')
         .then(m => m.Interns)
+  },
+  {
+    path: 'attendance',
+    loadComponent: () =>
+      import('./features/attendance/attendance')
+        .then(m => m.AttendanceComponent)
   },
   {
     path: '**',

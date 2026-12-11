@@ -1,1 +1,244 @@
-<p>attendance works!</p>
+
+<div class="attendance-page">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>Attendance</h1>
+        <p>Track employee attendance and daily working hours.</p>
+      </div>
+  
+      <div class="header-actions">
+        <div class="date-display">
+          <i class="bi bi-calendar3"></i>
+          {{ today | date:'dd MMM yyyy' }}
+        </div>
+  
+        <button class="export-btn" (click)="exportExcel()">
+          <i class="bi bi-file-earmark-excel"></i>
+          Export Excel
+        </button>
+      </div>
+    </div>
+  
+    <!-- Statistics -->
+    <div class="stats-grid">
+  
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>Total Employees</span>
+          <i class="bi bi-people"></i>
+        </div>
+        <h2>{{ totalEmployees() }}</h2>
+        <p>Registered employees</p>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>Present</span>
+          <i class="bi bi-person-check"></i>
+        </div>
+        <h2>{{ presentCount() }}</h2>
+        <p>Attendance marked</p>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>Absent</span>
+          <i class="bi bi-person-x"></i>
+        </div>
+        <h2>{{ absentCount() }}</h2>
+        <p>Not present today</p>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>Late Arrivals</span>
+          <i class="bi bi-clock"></i>
+        </div>
+        <h2>{{ lateCount() }}</h2>
+        <p>Arrived after scheduled time</p>
+      </div>
+  
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>Half Day</span>
+          <i class="bi bi-hourglass-split"></i>
+        </div>
+        <h2>{{ halfDayCount() }}</h2>
+        <p>Partial working day</p>
+      </div>
+  
+    </div>
+  
+    <!-- Attendance Overview -->
+    <div class="overview-card">
+      <div class="overview-header">
+        <div>
+          <h3>Attendance Overview</h3>
+          <p>Today's attendance summary</p>
+        </div>
+  
+        <span class="percentage">
+          {{ attendancePercentage }}%
+        </span>
+      </div>
+  
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="attendancePercentage">
+        </div>
+      </div>
+  
+      <div class="overview-footer">
+        <span>
+          {{ presentCount() }} out of {{ totalEmployees() }} employees present
+        </span>
+        <span>{{ attendancePercentage }}% attendance</span>
+      </div>
+    </div>
+  
+    <!-- Attendance Table -->
+    <div class="table-card">
+  
+      <div class="table-header">
+        <div>
+          <h3>Employee Attendance</h3>
+          <p>Manage and monitor daily attendance records.</p>
+        </div>
+      </div>
+  
+      <!-- Filters -->
+      <div class="filter-section">
+  
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+  
+          <input
+            type="text"
+            placeholder="Search employee..."
+            [ngModel]="searchText()"
+            (ngModelChange)="searchText.set($event)">
+        </div>
+  
+        <select
+          [ngModel]="selectedDepartment()"
+          (ngModelChange)="selectedDepartment.set($event)">
+  
+          <option value="All">All Departments</option>
+  
+          @for (department of departments; track department) {
+            <option [value]="department">
+              {{ department }}
+            </option>
+          }
+        </select>
+  
+        <select
+          [ngModel]="selectedStatus()"
+          (ngModelChange)="selectedStatus.set($event)">
+  
+          <option value="All">All Status</option>
+          <option value="Present">Present</option>
+          <option value="Absent">Absent</option>
+          <option value="Late">Late</option>
+          <option value="Half Day">Half Day</option>
+        </select>
+  
+      </div>
+  
+      <!-- Table -->
+      <div class="table-responsive">
+        <table>
+  
+          <thead>
+            <tr>
+              <th>EMPLOYEE</th>
+              <th>DEPARTMENT</th>
+              <th>DATE</th>
+              <th>CHECK IN</th>
+              <th>CHECK OUT</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+  
+            @for (employee of filteredAttendance(); track employee.id) {
+  
+              <tr>
+  
+                <td>
+                  <div class="employee-info">
+                    <div class="avatar">
+                      {{ employee.name.charAt(0) }}
+                    </div>
+  
+                    <div>
+                      <strong>{{ employee.name }}</strong>
+                      <small>{{ employee.email }}</small>
+                    </div>
+                  </div>
+                </td>
+  
+                <td>{{ employee.department }}</td>
+  
+                <td>{{ employee.date | date:'dd MMM yyyy' }}</td>
+  
+                <td>{{ employee.checkIn }}</td>
+  
+                <td>{{ employee.checkOut }}</td>
+  
+                <td>
+                  <span
+                    class="status"
+                    [ngClass]="employee.status.toLowerCase().replace(' ', '-')">
+  
+                    {{ employee.status }}
+  
+                  </span>
+                </td>
+  
+                <td>
+                  <select
+                    class="status-select"
+                    [ngModel]="employee.status"
+                    (ngModelChange)="changeStatus(employee.id, $event)">
+  
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                    <option value="Half Day">Half Day</option>
+  
+                  </select>
+                </td>
+  
+              </tr>
+  
+            } @empty {
+  
+              <tr>
+                <td colspan="7" class="empty-state">
+                  <i class="bi bi-inbox"></i>
+                  <p>No attendance records found.</p>
+                </td>
+              </tr>
+  
+            }
+  
+          </tbody>
+  
+        </table>
+      </div>
+  
+      <div class="table-footer">
+        Showing {{ filteredAttendance().length }} of
+        {{ totalEmployees() }} employees
+      </div>
+  
+    </div>
+  
+  </div>
+  
